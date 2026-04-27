@@ -1,0 +1,18 @@
+{% extends "accounts/admin/index.html" %}
+{% load static %}
+
+{% block styles %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'fuel/css/filter.css' %}">
+<link rel="stylesheet" href="{% static 'fuel/css/list.css' %}">
+{% endblock %}
+
+
+{% block admin_content %}
+
+    {% include "accounts/admin/fuels/filter.html" %}
+    {% include "accounts/admin/fuels/list.html" %}
+
+    <script src="{% static 'tools/script/api_utils.js' %}"></script>
+    <script src="{% static 'fuel/script/fuel_load.js' %}"></script>
+{% endblock %}

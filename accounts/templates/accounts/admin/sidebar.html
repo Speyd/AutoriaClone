@@ -28,7 +28,7 @@
             <span>Авто</span>
         </a>
 
-          <a href="{% url 'accounts:admin_brands' %}"
+        <a href="{% url 'accounts:admin_brands' %}"
         class="menu-item {% if '/admin/brands/' in request.path %}active{% endif %}">
             <i data-lucide="tag"></i>
             <span>Бренди</span>
@@ -40,8 +40,25 @@
             <span>Моделі</span>
         </a>
 
+        <a href="{% url 'accounts:admin_fuels' %}"
+        class="menu-item {% if '/admin/fuels/' in request.path %}active{% endif %}">
+            <i data-lucide="fuel"></i>
+            <span>Паливо</span>
+        </a>
 
-         <a href="{% url 'accounts:admin_regions' %}"
+        <a href="{% url 'accounts:admin_transmissions' %}"
+        class="menu-item {% if '/admin/transmissions/' in request.path %}active{% endif %}">
+            <i data-lucide="sliders-horizontal"></i>
+            <span>Коробки передач</span>
+        </a>
+
+        <a href="{% url 'accounts:admin_type_transports' %}"
+        class="menu-item {% if '/admin/type_transports/' in request.path %}active{% endif %}">
+            <i data-lucide="layout-grid"></i>
+            <span>Типи авто</span>
+        </a>
+
+        <a href="{% url 'accounts:admin_regions' %}"
         class="menu-item {% if '/admin/regions/' in request.path %}active{% endif %}">
             <i data-lucide="map"></i>
             <span>Регіони</span>
@@ -52,11 +69,13 @@
             <i data-lucide="map-pin"></i>
             <span>Міста</span>
         </a>
+
+
     </nav>
 
     <div class="sidebar-footer">
         <a href="{% url 'accounts:profile' %}" class="logout">
-            ← Назад в профиль
+            ← Назад до профілю
         </a>
     </div>
 

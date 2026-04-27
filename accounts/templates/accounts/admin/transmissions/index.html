@@ -1,0 +1,18 @@
+{% extends "accounts/admin/index.html" %}
+{% load static %}
+
+{% block styles %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'transmission/css/filter.css' %}">
+<link rel="stylesheet" href="{% static 'transmission/css/list.css' %}">
+{% endblock %}
+
+
+{% block admin_content %}
+
+    {% include "accounts/admin/transmissions/filter.html" %}
+    {% include "accounts/admin/transmissions/list.html" %}
+
+    <script src="{% static 'tools/script/api_utils.js' %}"></script>
+    <script src="{% static 'transmission/script/transmission_load.js' %}"></script>
+{% endblock %}

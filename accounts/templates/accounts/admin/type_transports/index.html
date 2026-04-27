@@ -1,0 +1,18 @@
+{% extends "accounts/admin/index.html" %}
+{% load static %}
+
+{% block styles %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'type_transport/css/filter.css' %}">
+<link rel="stylesheet" href="{% static 'type_transport/css/list.css' %}">
+{% endblock %}
+
+
+{% block admin_content %}
+
+    {% include "accounts/admin/type_transports/filter.html" %}
+    {% include "accounts/admin/type_transports/list.html" %}
+
+    <script src="{% static 'tools/script/api_utils.js' %}"></script>
+    <script src="{% static 'type_transport/script/type_transport_load.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,59 @@
+.type_transports {
+    padding: 50px 60px;
+}
+
+.type_transports h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.type_transport-count {
+    display: block;
+    font-size: 14px;
+    color: #aaa;
+    margin-top: 4px;
+}
+
+.type_transport-card {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+.type_transport-card:hover {
+    transform: translateY(-5px);
+}
+
+.type_transport-card .edit-btn,
+.type_transport-card .delete-btn {
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s;
+    position: absolute;
+    top: 10px;
+}
+
+.type_transport-card .edit-btn {
+    right: 40px;
+}
+
+.type_transport-card .delete-btn {
+    right: 10px;
+}
+
+.type_transport-card:hover .edit-btn,
+.type_transport-card:hover .delete-btn {
+    opacity: 1;
+    visibility: visible;
+}
+
+.type_transport-card p {
+    margin: 0;
+    font-weight: 500;
+}

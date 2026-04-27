@@ -1,0 +1,34 @@
+{% extends "accounts/admin/index.html" %}
+{% load static %}
+
+{% block styles %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'tools/css/edit_form.css' %}">
+{% endblock %}
+
+{% block admin_content %}
+
+<h2 class="page-title">Редагувати коробку передач</h2>
+
+<div class="card form-card">
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Назва</label>
+            <input name="name" value="{{ transmission.name }}" required>
+        </div>
+
+
+        <button type="submit" class="btn">Зберегти</button>
+
+        <a href="{{ request.GET.next|default:'/account/admin/transmissions' }}" class="btn cancel">
+            Скасувати
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

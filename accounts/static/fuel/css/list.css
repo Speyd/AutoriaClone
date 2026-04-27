@@ -1,0 +1,60 @@
+.fuels {
+    padding: 50px 60px;
+}
+
+.fuels h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+
+.fuel-count {
+    display: block;
+    font-size: 14px;
+    color: #aaa;
+    margin-top: 4px;
+}
+
+.fuel-card {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+.fuel-card:hover {
+    transform: translateY(-5px);
+}
+
+.fuel-card .edit-btn,
+.fuel-card .delete-btn {
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s;
+    position: absolute;
+    top: 10px;
+}
+
+.fuel-card .edit-btn {
+    right: 40px;
+}
+
+.fuel-card .delete-btn {
+    right: 10px;
+}
+
+.fuel-card:hover .edit-btn,
+.fuel-card:hover .delete-btn {
+    opacity: 1;
+    visibility: visible;
+}
+
+.fuel-card p {
+    margin: 0;
+    font-weight: 500;
+}

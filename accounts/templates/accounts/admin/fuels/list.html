@@ -1,0 +1,13 @@
+<section class="fuels"> 
+    <div class="fuel-grid" id="fuel-grid"></div>
+        <div class="fuel-card load-more-fuels" data-load-count="6" onclick="loadMoreFuels()">
+            <p>Покази ще →</p>
+        </div>
+    </div>
+</section>
+
+<div id="empty-fuel-state" style="display:none; text-align:center; padding:40px; color:#888;">
+       Паливо не знайдено
+    </div>
+
+{% include 'tools/modal.html' %}

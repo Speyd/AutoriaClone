@@ -1,0 +1,59 @@
+.transmissions {
+    padding: 50px 60px;
+}
+
+.transmissions h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.transmission-count {
+    display: block;
+    font-size: 14px;
+    color: #aaa;
+    margin-top: 4px;
+}
+
+.transmission-card {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+.transmission-card:hover {
+    transform: translateY(-5px);
+}
+
+.transmission-card .edit-btn,
+.transmission-card .delete-btn {
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s;
+    position: absolute;
+    top: 10px;
+}
+
+.transmission-card .edit-btn {
+    right: 40px;
+}
+
+.transmission-card .delete-btn {
+    right: 10px;
+}
+
+.transmission-card:hover .edit-btn,
+.transmission-card:hover .delete-btn {
+    opacity: 1;
+    visibility: visible;
+}
+
+.transmission-card p {
+    margin: 0;
+    font-weight: 500;
+}

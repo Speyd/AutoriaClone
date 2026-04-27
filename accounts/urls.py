@@ -1,5 +1,5 @@
 from django.urls import path
-from accounts.views.admin import admin, brand, city, model, region, user
+from accounts.views.admin import admin, brand, city, fuel, model, region, transmission, type_transport, user
 from accounts.views.authentication import login, register
 from accounts.views.car import delete_car, favorite_car, load_car, manage_car, purchased_car
 from accounts.views.profile import profile, settings
@@ -55,6 +55,25 @@ urlpatterns = [
     path('admin/models/<int:id>/edit/', model.edit_model_view, name='admin_models_edit'),
     path('admin/models/<int:id>/delete/', model.delete_model_view, name='admin_models_delete'),
     path("admin/models/load-more/", model.load_more_models, name="admin_load_more_models"),
+
+    path('admin/fuels/', fuel.fuels_view, name='admin_fuels'),
+    path('admin/fuels/create/', fuel.create_fuel_view, name='admin_fuels_create'),
+    path('admin/fuels/<int:id>/edit/', fuel.edit_fuel_view, name='admin_fuels_edit'),
+    path('admin/fuels/<int:id>/delete/', fuel.delete_fuel_view, name='admin_fuels_delete'),
+    path("admin/fuels/load-more/", fuel.load_more_fuels, name="admin_load_more_fuels"),
+
+    path('admin/transmissions/', transmission.transmissions_view, name='admin_transmissions'),
+    path('admin/transmissions/create/', transmission.create_transmission_view, name='admin_transmissions_create'),
+    path('admin/transmissions/<int:id>/edit/', transmission.edit_transmission_view, name='admin_transmissions_edit'),
+    path('admin/transmissions/<int:id>/delete/', transmission.delete_transmission_view, name='admin_transmissions_delete'),
+    path("admin/transmissions/load-more/", transmission.load_more_transmissions, name="admin_load_more_transmissions"),
+
+    path('admin/type_transports/', type_transport.type_transports_view, name='admin_type_transports'),
+    path('admin/type_transports/create/', type_transport.create_type_transport_view, name='admin_type_transports_create'),
+    path('admin/type_transports/<int:id>/edit/', type_transport.edit_type_transport_view, name='admin_type_transports_edit'),
+    path('admin/type_transports/<int:id>/delete/', type_transport.delete_type_transport_view, name='admin_type_transports_delete'),
+    path("admin/type_transports/load-more/", type_transport.load_more_type_transports, name="admin_load_more_type_transports"),
+
 
     path('admin/regions/', region.regions_view, name='admin_regions'),
     path('admin/regions/create/', region.create_region_view, name='admin_regions_create'),

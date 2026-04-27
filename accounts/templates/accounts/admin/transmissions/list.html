@@ -1,0 +1,13 @@
+<section class="transmissions"> 
+    <div class="transmission-grid" id="transmission-grid"></div>
+        <div class="transmission-card load-more-transmissions" data-load-count="6" onclick="loadMoreTransmissions()">
+            <p>Покази ще →</p>
+        </div>
+    </div>
+</section>
+
+<div id="empty-transmission-state" style="display:none; text-align:center; padding:40px; color:#888;">
+       Коропки передач не знайдені
+    </div>
+
+{% include 'tools/modal.html' %}
