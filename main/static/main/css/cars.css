@@ -14,6 +14,7 @@
 
 .car {
     background: white;
+    position: relative;
     padding: 15px;
     width: 300px;
     border-radius: 12px;
