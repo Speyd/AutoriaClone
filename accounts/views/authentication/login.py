@@ -1,8 +1,11 @@
 from django.shortcuts import redirect, render
 from django.contrib.auth.hashers import check_password
 from accounts.models.user.user import User
-
+import requests
+from django.shortcuts import redirect
+from accounts.models.user.user import User
 import urllib.parse
+from config import settings
 
 
 def login_view(request):
@@ -64,8 +67,8 @@ def set_session(request, user, remember):
 
 def google_login(request):
     params = {
-        "client_id": "955118630833-437aah0mo9oa25gpohqvv5v9qso8661s.apps.googleusercontent.com",
-        "redirect_uri": "http://127.0.0.1:8000/auth/google/login/callback/",
+        "client_id": settings.GOOGLE_CLIENT_ID,
+        "redirect_uri": settings.GOOGLE_REDIRECT_URI,
         "response_type": "code",
         "scope": "openid email profile",
         "access_type": "offline",
@@ -74,11 +77,6 @@ def google_login(request):
 
     url = "https://accounts.google.com/o/oauth2/v2/auth?" + urllib.parse.urlencode(params)
     return redirect(url)
-
-
-import requests
-from django.shortcuts import redirect
-from accounts.models.user.user import User
 
 def google_callback(request):
     code = request.GET.get("code")
@@ -89,9 +87,9 @@ def google_callback(request):
         "https://oauth2.googleapis.com/token",
         data={
             "code": code,
-            "client_id": "955118630833-437aah0mo9oa25gpohqvv5v9qso8661s.apps.googleusercontent.com",
-            "client_secret": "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",
-            "redirect_uri": "http://127.0.0.1:8000/auth/google/login/callback/",
+            "client_id": settings.GOOGLE_CLIENT_ID,
+            "client_secret": settings.GOOGLE_CLIENT_SECRET,
+            "redirect_uri": settings.GOOGLE_REDIRECT_URI,
             "grant_type": "authorization_code",
         }
     ).json()
