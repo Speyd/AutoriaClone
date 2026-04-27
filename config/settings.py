@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
+import cloudinary
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,13 +21,21 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-)tn+w^335-rg(8#u!1c4c7n9=j6)t4dddd6&ugxlmaf-50fyw='
+SECRET_KEY = 'django-insecure-l)0tp#m-3d674^1123ndubo71aw2he$5!_@)e7wwc)d*(zs#=&'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
 ALLOWED_HOSTS = []
+INFURA_URL = "https://mainnet.infura.io/v3/fd85fdb366a24cbdbdf9776091c11025"
+RECEIVER_WALLET = "0x676AFf728d8246Fc6c60042fadECd02a78F2B319"
 
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'nikitakolesnik.w@gmail.com'
+EMAIL_HOST_PASSWORD = 'ftnd qfyv fcmi vdgq'
 
 # Application definition
 
@@ -37,8 +46,20 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    
+    'general',
+    'account',
+
+    "cloudinary",
+    "cloudinary_storage",
 ]
 
+CLOUDINARY_STORAGE = {
+    "CLOUD_NAME": "dn3ne3ci6",
+    "API_KEY": "839933458983344",
+    "API_SECRET": "LlEg2PzEG1QYL4GrxsEOO4zTjeI",
+}
+DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -47,6 +68,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'account.middleware.UpdateLastOnlineMiddleware',
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -54,7 +76,7 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'main/templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -73,9 +95,13 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+   'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'postgres',
+        'USER': 'postgres.qxpnwsoolngktushdgfz',
+        'PASSWORD': 'p+Q$3qmcSsj9VW3',
+        'HOST': 'aws-1-eu-west-1.pooler.supabase.com',
+        'PORT': '5432',
     }
 }
 
@@ -115,3 +141,10 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+cloudinary.config(
+    cloud_name=CLOUDINARY_STORAGE["CLOUD_NAME"],
+    api_key=CLOUDINARY_STORAGE["API_KEY"],
+    api_secret=CLOUDINARY_STORAGE["API_SECRET"],
+)
+
