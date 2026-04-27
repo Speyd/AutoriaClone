@@ -1,0 +1,16 @@
+<div class="profile-left">
+    <div class="avatar-wrapper">
+        <img src="{{ user.image }}" alt="Аватар">
+    </div>
+    <h3 class="user-name">{{ user.name }} {{ user.surname }}</h3>
+    <p class="user-role">{{ user.role.name|default:"Пользователь" }}</p>
+
+    <div class="info-grid">
+        <div><span>Email:</span> {{ user.email }}</div>
+        <div><span>Телефон:</span> {{ user.phone|default:"—" }}</div>
+        <div><span>Місто:</span> {{ user.city.name|default:"—" }}</div>
+        <div><span>Регіон:</span> {{ user.city.region.name|default:"—" }}</div>
+    </div>
+
+    <a href="{% url 'accounts:profile_settings' %}" class="btn btn-edit">Редагувати профіль</a>
+</div>

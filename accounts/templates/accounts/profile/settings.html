@@ -1,0 +1,125 @@
+{% extends "accounts/profile/index.html" %}
+{% load static %}
+
+{% block styles %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'profile/css/setting.css' %}">
+<link rel="stylesheet" href="{% static 'tools/css/find.css' %}">
+
+{% endblock %}
+
+{% block profile_content %}
+<h2 class="page-title">Налаштування профілю</h2>
+
+<div class="profile-settings-container">
+
+    <div class="settings-left">
+        <div class="avatar-wrapper">
+            <img src="{{ user.image }}" alt="Аватар">
+        </div>
+        <h3>{{ user.name }} {{ user.surname }}</h3>
+        <p class="user-role">{{ user.role.name|default:"Пользователь" }}</p>
+    </div>
+
+    <div class="settings-right">
+        <div class="card settings-card">
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                {% if error %}
+                    <div class="error-message">{{ error }}</div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label>Ім'я</label>
+                    <input 
+                        type="text" 
+                        name="name" 
+                        placeholder="Введіть своє ім'я..."
+                        value="{{ user.name }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Прізвище</label>
+                    <input 
+                        type="text" 
+                        name="surname" 
+                        placeholder="Введіть своє прізвище..."
+                        value="{{ user.surname }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input 
+                        type="text" 
+                        name="phone" 
+                        placeholder="Введіть свій номер телефону..."
+                        value="{{ user.phone|default:'' }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="text" value="{{ user.email }}" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Місто</label>
+
+                    <input 
+                        type="text"
+                        id="city-search"
+                        placeholder="Пошук міста..."
+                        autocomplete="off"
+                        value="{{ user.city.name|default:'' }}"
+                    >
+
+                    <input type="hidden" name="city" id="city-id" value="{{ user.city_id|default:'' }}">
+
+                    <div id="city-dropdown" class="dropdown hidden">
+                        {% for c in cities %}
+                            <div 
+                                class="dropdown-item"
+                                data-id="{{ c.id }}"
+                                data-name="{{ c.name }}"
+                                data-region="{{ c.region.name }}"
+                            >
+                                {{ c.name }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Регіон</label>
+                    <input type="text" id="region" readonly
+                           value="{{ user.city.region.name|default:'' }}">
+                </div>
+
+                <div class="form-group">
+                    <div class="upload-box" id="drop-zone">
+                        <span id="upload-text">Перетягніть або виберіть фото аватару</span>
+                        <input type="file" name="image" id="image-input" hidden accept="image/*">
+
+                        <div id="preview-container" style="display:none;">
+                            <button type="button" id="remove-image">✕</button>
+                            <img id="preview-image">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-save">
+                    Зберегти зміни
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+<script src="{% static 'tools/script/image_loader.js' %}"></script>
+<script src="{% static 'tools/script/region_update.js' %}"></script>
+<script src="{% static 'city/script/city_find.js' %}"></script>
+{% endblock %}

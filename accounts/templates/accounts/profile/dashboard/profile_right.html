@@ -1,0 +1,42 @@
+{% load tz %}
+
+<div class="profile-right">
+    <div class="stats-card">
+        <h4>Статистика</h4>
+        <div class="stats-grid">
+            <a href="{% url 'accounts:profile_cars' %}" class="stat-item">
+                <span class="stat-number">{{ cars_count }}</span>
+                <span class="stat-label">Мої авто</span>
+            </a>
+
+            <a href="{% url 'accounts:profile_cars' %}" class="stat-item">
+                <span class="stat-number">{{ cars_sold }}</span>
+                <span class="stat-label">Продані авто</span>
+            </a>
+
+            <a href="{% url 'accounts:profile_purchased_cars' %}" class="stat-item">
+                <span class="stat-number">{{ cars_purchased }}</span>
+                <span class="stat-label">Придбані авто</span>
+            </a>
+
+            <a href="{% url 'accounts:profile_favorite_cars' %}" class="stat-item">
+                <span class="stat-number">{{ cars_favorite }}</span>
+                <span class="stat-label">Обрані авто</span>
+            </a>
+                
+            <div class="stat-item last-visit">
+                <span class="stat-number">
+                    {{ last_online|localtime|date:"d.m.Y H:i" }}
+                </span>
+                <span class="stat-label">Останній візит</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="actions-card">
+        <h4>Швидкі дії</h4>
+        <div class="actions-grid">
+            <a href="{% url 'accounts:profile_settings' %}" class="action-btn">Налаштування</a>
+        </div>
+    </div>
+</div>

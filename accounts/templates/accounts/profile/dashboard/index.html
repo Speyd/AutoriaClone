@@ -1,0 +1,21 @@
+{% extends "accounts/profile/index.html" %}
+{% load static %}
+{% load tz %}
+
+{% block styles %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'profile/css/dashboard.css' %}">
+{% endblock %}
+
+{% block profile_content %}
+
+<h2 class="page-title">Мій профіль</h2>
+
+<div class="profile-stats-container">
+
+    {% include "accounts/profile/dashboard/profile_left.html" %}
+    {% include "accounts/profile/dashboard/profile_right.html" %}
+
+</div>
+
+{% endblock %}
