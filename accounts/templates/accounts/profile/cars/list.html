@@ -1,0 +1,14 @@
+<div id="cars-root" data-user-id="{{ user_id }}"></div>
+<div class="cars-grid" id="cars-grid"></div>
+
+<div class="load-more-wrapper">
+    <div class="load-more-cars" data-load-count="6">
+        <p>Показати ще →</p>
+    </div>
+</div>
+
+<div id="empty-car-state" style="display:none; text-align:center; padding:40px; color:#888;">
+    Авто не знайдені
+</div>
+
+{% include 'tools/modal.html' %}

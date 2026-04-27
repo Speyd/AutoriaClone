@@ -1,0 +1,231 @@
+{% extends "accounts/profile/index.html" %}
+{% load static %}
+
+{% block styles %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'tools/css/edit_form.css' %}">
+<link rel="stylesheet" href="{% static 'tools/css/find.css' %}">
+
+{% endblock %}
+
+{% block profile_content %}
+
+<h2 class="page-title">Редактировать авто</h2>
+
+<div class="card form-card">
+
+    {% if car.is_sold %}
+        <div class="sold-banner">
+            🚫 Автомобиль продан — редактирование недоступно
+        </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% with locked=car.is_sold %}
+
+        <div class="form-group">
+            <label>Бренд</label>
+            
+             <input
+                type="text"
+                id="brand-search"
+                placeholder="Пошук бренду..."
+                autocomplete="off"
+                value="{{ car.model.brand.name|default:'' }}"
+                required
+            >
+            
+            <input type="hidden" name="brand" id="brand-id" value="{{ car.model.brand.id|default:'' }}">
+
+            {% if errors.brand %}
+                <div class="error-text">{{ errors.brand }}</div>
+            {% endif %}
+            <div id="brand-dropdown" class="dropdown hidden"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Модель</label>
+
+            <input
+                type="text"
+                id="model-search"
+                placeholder="Пошук моделі..."
+                autocomplete="off"
+                value="{{ car.model.name|default:'' }}"
+                required
+            >
+
+            <input type="hidden" name="model" id="model-id" value="{{ car.model.id|default:'' }}">
+
+            {% if errors.model %}
+                <div class="error-text">{{ errors.model }}</div>
+            {% endif %}
+            <div id="model-dropdown" class="dropdown hidden"></div>
+        </div>
+
+
+        <div class="form-group">
+            <label>Рік</label>
+            <input type="number" name="year" value="{{ car.year }}"  {% if locked %}disabled{% endif %}>
+        </div>
+
+        <div class="form-group">
+            <label>Ціна</label>
+            <input type="number" name="price" value="{{ car.price }}" min="0" {% if locked %}disabled{% endif %}>
+        </div>
+
+        <div class="form-group">
+            <label>Пробіг</label>
+            <input type="number" name="mileage" value="{{ car.mileage }}" min="0" {% if locked %}disabled{% endif %}>
+        </div>
+
+        <div class="form-group">
+            <label>Місто</label>
+
+            <input 
+                type="text"
+                id="city-search"
+                placeholder="Пошук міста..."
+                autocomplete="off"
+                value="{{ car.city.name|default:'' }}"
+            >
+
+            <input type="hidden" name="city" id="city-id" value="{{ car.city_id|default:'' }}">
+
+            <div id="city-dropdown" class="dropdown hidden">
+                {% for c in cities %}
+                    <div 
+                        class="dropdown-item"
+                        data-id="{{ c.id }}"
+                        data-name="{{ c.name }}"
+                        data-region="{{ c.region.name }}"
+                    >
+                        {{ c.name }}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Регіон</label>
+            <input type="text" id="region" name="region" value="{{ car.city.region.name }}" disabled>
+        </div>
+
+
+        <div class="form-group">
+            <label>Паливо</label>
+            <select name="fuel" {% if locked %}disabled{% endif %}>
+                {% for f in fuels %}
+                    <option value="{{ f.id }}" {% if f.id == car.fuel.id %}selected{% endif %}>
+                        {{ f.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Коробка</label>
+            <select name="transmission" {% if locked %}disabled{% endif %}>
+                {% for t in transmissions %}
+                    <option value="{{ t.id }}" {% if t.id == car.transmission.id %}selected{% endif %}>
+                        {{ t.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Об'єм</label>
+            <input name="engine" value="{{ car.engine }}" min="1" {% if locked %}disabled{% endif %}>
+        </div>
+
+        <div class="form-group">
+            <label>Потужність</label>
+            <input name="power" value="{{ car.power }}" min="1" {% if locked %}disabled{% endif %}>
+        </div>
+
+        <div class="form-group">
+            <label>VIN</label>
+            <input name="vin" value="{{ car.vin }}" {% if locked %}disabled{% endif %}>
+        </div>
+
+        <div class="form-group">
+            <label>Колір</label>
+            <input name="color" value="{{ car.color }}" {% if locked %}disabled{% endif %}>
+        </div>
+
+
+
+        <div class="form-group">
+            <label>Ліцеве фото</label>
+            <div class="upload-box" id="drop-zone">
+
+                <span id="upload-text" {% if car.image %}style="display:none;"{% endif %}>
+                    Перетягніть або виберіть фото
+                </span>
+
+                <input type="file" name="image" id="image-input" hidden accept="image/*">
+
+                <div id="preview-container">
+                    <button type="button" id="remove-image">✕</button>
+                    <img id="preview-image" src="{{ car.image }}" alt="preview">
+                </div>
+
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Додаткові фото</label>
+
+            <div class="existing-images">
+                {% for img in car.images.all %}
+                    <div class="preview-item existing">
+                        
+                        <input type="hidden" name="old_images[]" value="{{ img.url }}">
+
+                        <img src="{{ img.url }}" />
+
+                        <button type="button" class="delete-existing">✕</button>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="upload-box" id="images-drop-zone">
+                <span id="images-upload-text">Перетягніть або виберіть фото</span>
+
+                <input type="file" id="images-input" name="images" multiple hidden accept="image/*">
+
+                <div id="images-preview-container"></div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Опис</label>
+            <textarea name="description" {% if locked %}disabled{% endif %}>{{ car.description }}</textarea>
+        </div>
+
+        {% if not locked %}
+            <button type="submit" class="btn">Зберегти</button>
+        {% else %}
+            <div class="locked-hint">
+                Поля заблоковані
+            </div>
+        {% endif %}
+
+        <a href="{{ request.GET.next|default:'/account/profile/' }}" class="btn cancel">
+            Скасувати
+        </a>
+
+        {% endwith %}
+    </form>
+
+</div>
+
+<script src="{% static 'car/script/img_car_load.js' %}"></script>
+<script src="{% static 'tools/script/region_update.js' %}"></script>
+<script src="{% static 'tools/script/image_loader.js' %}"></script>
+<script src="{% static 'tools/script/images_loader.js' %}"></script>
+<script src="{% static 'model/script/model_find.js' %}"></script>
+<script src="{% static 'brand/script/brand_find.js' %}"></script>
+<script src="{% static 'city/script/city_find.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,80 @@
+<form method="get" class="filter-form">
+
+    <div class="filter-group">
+        <select name="brand">
+            <option value="">Всі бренды</option>
+            {% for brand in brands %}
+                <option value="{{ brand.id }}" {% if request.GET.brand == brand.id|stringformat:"s" %}selected{% endif %}>
+                    {{ brand.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="fuel">
+            <option value="">Все види палива</option>
+            {% for f in fuels %}
+                <option value="{{ f.id }}" {% if request.GET.fuel == f.id|stringformat:"s" %}selected{% endif %}>
+                    {{ f.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="transmission">
+            <option value="">Всі коробки</option>
+            {% for t in transmissions %}
+                <option value="{{ t.id }}" {% if request.GET.transmission == t.id|stringformat:"s" %}selected{% endif %}>
+                    {{ t.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <div class="range-input">
+            <input type="number" name="year_min" placeholder="Год от" value="{{ request.GET.year_min }}">
+            <span>-</span>
+            <input type="number" name="year_max" placeholder="Год до" value="{{ request.GET.year_max }}">
+        </div>
+
+        <div class="range-input">
+            <input type="number" name="price_min" placeholder="Цена от" value="{{ request.GET.price_min }}">
+            <span>-</span>
+            <input type="number" name="price_max" placeholder="Цена до" value="{{ request.GET.price_max }}">
+        </div>
+    </div>
+
+    <div class="filter-group">
+        <select name="region">
+            <option value="">Всі регіони</option>
+            {% for r in regions %}
+                <option value="{{ r.id }}" {% if request.GET.region == r.id|stringformat:"s" %}selected{% endif %}>
+                    {{ r.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="is_sold">
+            <option value="">Всі авто</option>
+            <option value="available" {% if request.GET.is_sold == "available" %}selected{% endif %}>Доступны</option>
+            <option value="sold" {% if request.GET.is_sold == "sold" %}selected{% endif %}>Проданы</option>
+        </select>
+
+        <select name="sort">
+            <option value="">Сортування</option>
+            <option value="price_asc">Ціна ↑</option>
+            <option value="price_desc">Ціна ↓</option>
+            <option value="year_asc">Рік ↑</option>
+            <option value="year_desc">Рік ↓</option>
+            <option value="mileage_asc">Пробіг ↑</option>
+            <option value="mileage_desc">Пробіг ↓</option>
+            <option value="seller_asc">Продавець (A → Z)</option>
+            <option value="seller_desc">Продавець (Z → A)</option>
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <button type="submit">Застосувати</button>
+        <a href="{% url 'accounts:profile_cars_create' %}" class="btn btn-add-car">+ Додати авто</a>
+    </div>
+
+</form>

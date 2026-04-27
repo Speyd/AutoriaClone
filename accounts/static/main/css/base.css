@@ -1,0 +1,56 @@
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6f8;
+    color: #1f2d3d;
+}
+
+.tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.tabs button {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid #e0e0e0;
+    background: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.tabs button:hover {
+    border-color: #e53935;
+}
+
+.tabs .active {
+    background: #1f2d3d;
+    color: white;
+    border: none;
+}
+
+
+.search-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.search-grid select {
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    color: #555;
+    background: #fafafa;
+    transition: 0.3s;
+}
+
+.search-grid select:focus {
+    border-color: #e53935;
+    outline: none;
+    background: white;
+}

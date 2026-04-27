@@ -19,6 +19,24 @@
             <span>Профіль</span>
         </a>
 
+        <a href="{% url 'accounts:profile_cars' %}"
+           class="menu-item {% if '/profile/cars' in request.path %}active{% endif %}">
+            <i data-lucide="car"></i>
+            <span>Мої авто</span>
+        </a>
+
+        <a href="{% url 'accounts:profile_purchased_cars' %}"
+           class="menu-item {% if '/profile/purchased_cars' in request.path %}active{% endif %}">
+            <i data-lucide="shopping-bag"></i>
+            <span>Придбані авто</span>
+        </a>
+
+        <a href="{% url 'accounts:profile_favorite_cars' %}"
+           class="menu-item {% if '/profile/favorite_cars' in request.path %}active{% endif %}">
+            <i data-lucide="heart"></i>
+            <span>Обрані авто</span>
+        </a>
+
         <a href="{% url 'accounts:profile_settings' %}"
            class="menu-item {% if '/profile/settings' in request.path %}active{% endif %}">
             <i data-lucide="settings"></i>

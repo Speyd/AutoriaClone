@@ -1,0 +1,29 @@
+{% extends "accounts/profile/index.html" %}
+{% load static %}
+
+{% block styles %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'car/css/filter.css' %}">
+<link rel="stylesheet" href="{% static 'car/css/list.css' %}">
+<link rel="stylesheet" href="{% static 'car/css/card.css' %}">
+{% endblock %}
+
+{% block profile_content %}
+
+    <div class="cars-grid" id="cars-grid"></div>
+
+    <div class="load-more-wrapper">
+        <div class="load-more-cars" data-load-count="6">
+            <p>Показати ще →</p>
+        </div>
+    </div>
+
+    <div id="empty-car-state" style="display:none; text-align:center; padding:40px; color:#888;">
+        Авто не знайдені
+    </div>
+
+    {% include 'tools/modal.html' %}
+    
+    <script src="{% static 'tools/script/api_utils.js' %}"></script>
+    <script src="{% static 'car/script/car_purchased_load.js' %}"></script>
+{% endblock %}

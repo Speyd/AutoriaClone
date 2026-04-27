@@ -1,0 +1,116 @@
+.car-card {
+    background: white;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    transition: 0.25s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.car-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.car-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.car-image-wrapper {
+    position: relative;
+}
+
+.car-image-wrapper img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: #ff6b00;
+    color: white;
+    padding: 3px 7px;
+    font-size: 11px;
+    border-radius: 5px;
+}
+
+.car-body {
+    padding: 10px;
+}
+
+.car-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.price {
+    color: #ff6b00;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.car-specs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+}
+
+.spec {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: #666;
+    background: #f3f4f6;
+    padding: 4px 6px;
+    border-radius: 5px;
+}
+
+.spec svg {
+    width: 14px;
+    height: 14px;
+}
+
+
+.price {
+    color: #2e7d32;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.car-owner {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    font-size: 13px;
+    color: #666;
+
+    margin: 6px 0 10px;
+}
+
+.car-owner i {
+    width: 16px;
+    height: 16px;
+    stroke: #888;
+}
+
+.car-card .edit-btn,
+.car-card .delete-btn {
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s;
+}
+
+.car-card:hover .edit-btn,
+.car-card:hover .delete-btn {
+    opacity: 1;
+    visibility: visible;
+}
