@@ -1,0 +1,21 @@
+.car-detail-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    gap: 30px;
+    padding: 20px;
+    font-family: "Inter", sans-serif;
+    color: #333;
+}
+
+.car-detail-left {
+    flex: 2;
+}
+
+
+.car-detail-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}

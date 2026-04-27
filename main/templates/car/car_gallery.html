@@ -1,0 +1,18 @@
+<div class="car-gallery">
+    <div class="main-image-wrapper">
+        <img class="main-image" src="{{ car.image }}" id="main-image">
+
+        <button class="arrow left-arrow" id="prev-image">&#10094;</button>
+        <button class="arrow right-arrow" id="next-image">&#10095;</button>
+    </div>
+
+    <div class="gallery-thumbs-wrapper">
+        <button id="thumbs-left" class="thumb-arrow">&#10094;</button>
+        <div class="gallery-thumbs">
+            {% for img in car.images.all %}
+                <img src="{{ img.url }}" class="thumb">
+            {% endfor %}
+        </div>
+        <button id="thumbs-right" class="thumb-arrow">&#10095;</button>
+    </div>
+</div>

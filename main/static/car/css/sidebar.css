@@ -1,0 +1,103 @@
+.price-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.price-card h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #00a854; 
+}
+
+.price-card .price-uah {
+    font-size: 14px;
+    color: #555;
+}
+
+.seller-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.seller-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.avatar img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.phone-btn {
+    width: 100%;
+    background: #00a854;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.contact-info {
+    display: none;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    font-size: 14px;
+}
+
+.chat-btn {
+    width: 100%;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+
+.extra-card {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.buy-btn {
+    width: 100%;
+    background: #00a854;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.buy-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(46, 204, 113, 0.35);
+}
+
+.buy-btn:active {
+    transform: scale(0.98);
+}
+
+.buy-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    box-shadow: none;
+}

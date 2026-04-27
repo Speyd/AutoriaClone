@@ -1,0 +1,60 @@
+<div class="price-card">
+    <h2>{{ car.price }} $</h2>
+    <p class="price-uah">≈ {{ car.fields|add:"40000" }} грн</p>
+    <p>Опубліковано: {{ car.created_at|date:"d.m.Y" }}</p>
+</div>
+
+<div class="seller-card">
+    <h3>Продавець</h3>
+    <div class="seller-info">
+        <div class="avatar">
+              <img src="{{ car.seller.image }}" alt="{{ car.seller.name }}">
+        </div>
+        <div>
+            <p><strong>{{ car.seller.name }} {{ car.seller.surname }}</strong></p>
+                {% if car.seller.is_online %}
+                    <p class="offline">Онлайн</p>
+                {% else %}
+                    <p class="offline">Офлайн</p>
+                {% endif %}
+            <p>{{ car.seller.city }}, {{ car.seller.city.region.name }} обл.</p>
+        </div>
+    </div>
+
+    {% if car.is_sold %}
+        <button class="buy-btn disabled" disabled>
+            Уже продано
+        </button>
+    {% elif user.id == car.seller.id %}
+        <button class="buy-btn disabled" disabled>
+            Це ваша машина
+        </button>
+    {% else %}
+        <button class="buy-btn" onclick="buyCar('{{ car.id }}')">
+            Купити зараз
+        </button>
+    {% endif %}
+
+    <button class="phone-btn" onclick="toggleContacts(this)">
+       Показати контакти
+    </button>
+
+    <div class="contact-info" id="contact-info">
+        <p>Email: {{ car.seller.email|default:"не відомо" }}</p>
+        <p>Телефон: {{ car.seller.phone|default:"не відомо" }}</p>
+    </div>
+    <button class="chat-btn">Написати в чат</button>
+</div>
+
+<div class="extra-card">
+    <h3>Додатково</h3>
+    <p>✔ Перевірено за базами</p>
+    <p>✔ VIN код: {{ car.vin }}</p>
+    <p>✔ Оригінальний пробіг</p>
+</div>
+
+<script>
+  window.APP_CONFIG = {
+    receiverWallet: "{{ receiver_wallet }}"
+  }
+</script>

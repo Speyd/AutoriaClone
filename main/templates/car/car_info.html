@@ -1,0 +1,29 @@
+<div>
+    <h3>Характеристики</h3>
+    <div class="car-specs">
+        <div class="spec"><i data-lucide="settings" class="icon"></i><span>{{ car.transmission|default:"Невідома коробка передач" }}</span></div>
+        <div class="spec"><i data-lucide="gauge" class="icon"></i><span>{{ car.mileage }} км</span></div>
+        <div class="spec"><i data-lucide="fuel" class="icon"></i><span>{{ car.fuel|default:"Невідоме пальне" }}</span></div>
+    </div>
+
+    <div class="info-grid">
+        <p><strong>Марка:</strong> {{ car.model.brand.name|default:"Невідомий бренд" }}</p>
+        <p><strong>Модель:</strong> {{ car.model.name|default:"Невідома модельь" }}</p>
+        <p><strong>Рік:</strong> {{ car.year }}</p>
+        <p><strong>Ціна:</strong> {{ car.price }} $</p>
+        <p><strong>Пробіг:</strong> {{ car.mileage }} км</p>
+        <p><strong>Паливо:</strong> {{ car.fuel|default:"Невідоме пальне" }}</p>
+        <p><strong>Коробка:</strong> {{ car.transmission|default:"Невідома коробка передач" }}</p>
+        <p><strong>Двигун:</strong> {{ car.engine }} л</p>
+        <p><strong>Потужність:</strong> {{ car.power }} л.с</p>
+        <p><strong>Колір:</strong> {{ car.color }}</p>
+        <p><strong>VIN:</strong> {{ car.vin }}</p>
+        <p><strong>Місто:</strong> {{ car.city|default:"Невідоме місто" }}</p>
+        <p><strong>Регіон:</strong> {{ car.region|default:"Невідомий регіон" }}</p>
+    </div>
+
+    <div class="description">
+        <h3>Опис</h3>
+        <p>{{ car.description }}</p>
+    </div>
+</div>

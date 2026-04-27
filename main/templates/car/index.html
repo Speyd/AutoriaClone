@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'car/css/base.css' %}">
+<link rel="stylesheet" href="{% static 'car/css/info.css' %}">
+<link rel="stylesheet" href="{% static 'car/css/gallery.css' %}">
+<link rel="stylesheet" href="{% static 'car/css/sidebar.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="car-detail-container">
+
+    <div class="car-detail-left">
+        <h1>{{ car.brand.name }} {{ car.model }} {{ car.year }}</h1>
+        {% include "car/car_gallery.html" %}
+        {% include "car/car_info.html" %}
+    </div>
+
+    <div class="car-detail-right">
+        {% include "car/car_sidebar.html" %}
+    </div>
+
+</section>
+
+<script src="{% static 'car/script/sidebar_button.js' %}"></script>
+<script src="{% static 'car/script/change_img.js' %}"></script>
+<script src="https://cdn.jsdelivr.net/npm/web3/dist/web3.min.js"></script>
+<script src="{% static 'car/script/buy_car.js' %}"></script>
+{% endblock %}
