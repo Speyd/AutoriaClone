@@ -1,0 +1,78 @@
+{% load static %}
+<div class="card">
+
+    <h3>Увійдіть на <span class="highlight">AUTO.RIA</span></h3>
+
+    <a href="{% url 'accounts:google_login' %}" class="social google no-link-style">
+        <span class="icon">
+            <img src="{% static 'accounts/img/icons/google.png' %}" alt="">
+        </span>
+        Увійти через Google
+    </a>
+
+   <button
+        class="social telegram disabled"
+        disabled
+        title="Скоро буде доступно">
+
+        <span class="icon">
+            <img src="{% static 'accounts/img/icons/telegram.png' %}" alt="">
+        </span>
+
+        Увійти через Telegram
+
+    </button>
+
+    <button
+        class="social dia disabled"
+        disabled
+        title="Скоро буде доступно">
+
+        <span class="icon">
+            <img src="{% static 'accounts/img/icons/dia.png' %}" alt="">
+        </span>
+
+        Увійти через Дію
+
+    </button>
+
+
+    <div class="divider">Або</div>
+
+
+    <form method="post" class="form">
+        {% csrf_token %}
+
+        <div class="field-group">
+            <input type="text" name="email"  placeholder="Телефон або e-mail">
+            {% if errors.email %}
+                <p class="form-error">{{ errors.email }}</p>
+            {% endif %}
+        </div>
+
+        <div class="field-group">
+            <input type="password" name="password" placeholder="Пароль">
+            {% if errors.password %}
+                <p class="form-error">{{ errors.password }}</p>
+            {% endif %}
+        </div>
+
+        {% if errors.general %}
+            <p class="form-error">{{ errors.general }}</p>
+        {% endif %}
+
+        <div class="options">
+            <label>
+                <input type="checkbox" name="remember">
+                Запам'ятати мене
+            </label>
+            <a href="#">Забули пароль?</a>
+        </div>     
+
+        <button type="submit" class="agree-btn">Увійти</button>
+    </form>
+
+    <a class="another" href="{% url 'accounts:register' %}">
+        Зареєструватися на AUTO.RIA
+    </a>
+</div>

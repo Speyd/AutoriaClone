@@ -1,0 +1,136 @@
+.options {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+
+.options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.options input[type="checkbox"] {
+    margin: 0;
+    width: 16px;
+    height: 16px;
+}
+
+
+.field-group {
+    margin-bottom: 20px;
+}
+
+.form-error {
+    color: #d93025;
+    font-weight: 500; 
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.form input {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.form input.input-error {
+    border: 2px solid #d93025;
+    background-color: #fff0f0;
+}
+.form input.input-error:focus {
+    border: 2px solid #d93025;
+    box-shadow: 0 0 5px rgba(217, 48, 37, 0.5); 
+    outline: none; 
+}
+
+.form input:focus {
+    border: 1px solid #7cc000;
+    box-shadow: 0 0 5px rgba(124, 192, 0, 0.5);
+    outline: none;
+}
+
+.agree-btn {
+    width: 100%;
+    padding: 12px;
+    background: #7cc000;
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.3s, transform 0.1s, box-shadow 0.1s;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+
+.agree-btn:hover {
+    background: #68b100; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+
+.agree-btn:active {
+    background: #5a9800; 
+    transform: translateY(1px); 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+
+.agree-btn:disabled {
+    background: #c2e1a9;
+    cursor: not-allowed;
+    color: #fff;
+    box-shadow: none;
+}
+
+.another {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #007bff;
+    text-decoration: none;
+}
+
+.another:hover {
+    text-decoration: underline;
+}
+
+
+.no-link-style {
+    text-decoration: none;
+    color: inherit;
+}
+
+.no-link-style:visited {
+    color: inherit;
+}
+
+.no-link-style:hover {
+    text-decoration: none;
+    color: inherit;
+}
+
+.social.disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+    filter: grayscale(100%);
+}
+
+.social.disabled::after {
+    content: "Скоро";
+    margin-left: 10px;
+    font-size: 12px;
+    padding: 3px 8px;
+    background: #eee;
+    border-radius: 10px;
+    color: #666;
+}

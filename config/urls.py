@@ -18,8 +18,11 @@ from django.contrib import admin
 from django.urls import include, path
 from django.urls import path
 
+from accounts.views.authentication import login
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('main.urls')),
     path('account/', include('accounts.urls')),
+    path("auth/google/login/callback/", login.google_callback, name="google_callback"),
 ]

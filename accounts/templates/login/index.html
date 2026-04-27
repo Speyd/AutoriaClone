@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'accounts/css/base.css' %}">
+<link rel="stylesheet" href="{% static 'accounts/css/promo.css' %}">
+<link rel="stylesheet" href="{% static 'accounts/css/buttons.css' %}">
+<link rel="stylesheet" href="{% static 'accounts/css/form.css' %}">
+<link rel="stylesheet" href="{% static 'accounts/css/card.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="main">
+
+    {% include 'accounts/promo.html' %}
+    {% include 'accounts/login/card.html' %}
+
+</div>
+{% endblock %}
