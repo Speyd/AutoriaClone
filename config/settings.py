@@ -47,8 +47,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     
-    'general',
-    'account',
+    'main',
+    'accounts',
 
     "cloudinary",
     "cloudinary_storage",
@@ -68,7 +68,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'account.middleware.UpdateLastOnlineMiddleware',
+    'accounts.middleware.UpdateLastOnlineMiddleware',
 ]
 
 ROOT_URLCONF = 'config.urls'
