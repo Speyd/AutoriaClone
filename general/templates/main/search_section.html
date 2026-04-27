@@ -1,0 +1,85 @@
+<section class="search-section">
+    <div class="search-container">
+        <h1>Знаємо, тому що перевірили</h1>
+
+        <div class="tabs">
+            <button class="active">Всі</button>
+            <button>Б/у</button>
+            <button>Нові</button>
+            <button>Під пригін</button>
+        </div>
+
+        <div class="search-grid">
+            <select id="filter-type" name="type_transport">
+                <option value="">Тип транспорту</option>
+                {% for type in transport_types %}
+                    <option value="{{ type.id }}">{{ type.name }}</option>
+                {% endfor %}
+            </select>
+
+            <select id="filter-brand" name="brand">
+                <option value="">Бренд</option>
+                {% for brand in brands %}
+                    <option value="{{ brand.id }}">{{ brand.name }}</option>
+                {% endfor %}
+            </select>
+
+            <select id="filter-fuel" name="fuel">
+                <option value="">Паливо</option>
+                {% for fuel in fuels %}
+                    <option value="{{ fuel.id }}">{{ fuel.name }}</option>
+                {% endfor %}
+            </select>
+
+            <select id="filter-transmission" name="transmission">
+                <option value="">Коробка передач</option>
+                {% for tr in transmissions %}
+                    <option value="{{ tr.id }}">{{ tr.name }}</option>
+                {% endfor %}
+            </select>
+
+            <select id="filter-region" name="region">
+                <option value="">Регіон</option>
+                {% for rg in regions %}
+                    <option value="{{ rg.id }}">{{ rg.name }}</option>
+                {% endfor %}
+            </select>
+
+            <div class="range-dropdown">
+                <div class="range-selector" onclick="this.classList.toggle('open')">
+                    <span class="range-display">Рік випуску</span>
+                    <div class="range-inputs">
+                        <input type="number" name="year_min" placeholder="От" value="{{ request.GET.year_min }}">
+                        <input type="number" name="year_max" placeholder="До" value="{{ request.GET.year_max }}">
+                        <button type="button" onclick="applyRange(this)">Застосувати</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="range-dropdown">
+                <div class="range-selector" onclick="this.classList.toggle('open')">
+                    <span class="range-display">Вартість ($)</span>
+                    <div class="range-inputs">
+                        <input type="number" name="price_min" placeholder="От" value="{{ request.GET.price_min }}">
+                        <input type="number" name="price_max" placeholder="До" value="{{ request.GET.price_max }}">
+                        <button type="button" onclick="applyRange(this)">Застосувати</button>
+                    </div>
+                </div>
+            </div>   
+
+            <select id="sort-cars">
+                <option value="">Сортувати за</option>
+                <option value="price_asc">Ціна ↑</option>
+                <option value="price_desc">Ціна ↓</option>
+                <option value="year_asc">Рік ↑</option>
+                <option value="year_desc">Рік ↓</option>
+                <option value="mileage_asc">Пробіг ↑</option>
+                <option value="mileage_desc">Пробіг ↓</option>
+            </select>
+        </div>
+
+        <div class="search-buttons">
+            <button class="search-btn">Шукати</button>
+        </div>
+    </div>
+</section>

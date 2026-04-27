@@ -1,0 +1,73 @@
+
+.brands {
+    padding: 50px 60px;
+}
+
+.brands h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+
+
+
+.transport-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.transport-tabs button {
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+}
+
+.transport-tabs .active {
+    background: #1f2d3d;
+    color: white;
+}
+
+
+
+
+.brand-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+}
+
+.brand-card {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.brand-card:hover {
+    transform: translateY(-5px);
+}
+
+.brand-card img {
+    width: 60px;
+    margin-bottom: 10px;
+}
+
+.brand-card p {
+    margin: 0;
+    font-weight: 500;
+}
+
+.load-more-brands {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}

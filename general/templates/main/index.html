@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Главная{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'main/css/base.css' %}">
+<link rel="stylesheet" href="{% static 'main/css/search.css' %}">
+<link rel="stylesheet" href="{% static 'main/css/fast.css' %}">
+<link rel="stylesheet" href="{% static 'main/css/cars.css' %}">
+<link rel="stylesheet" href="{% static 'main/css/brands.css' %}">
+{% endblock %}
+
+{% block content %}
+{% include "main/search_section.html" %}
+{% include "main/fast_search.html" %}
+{% include "main/cars_section.html" %}
+{% include "main/brands_section.html" %}
+
+<script src="{% static 'tools/script/api_utils.js' %}"></script>
+<script src="{% static 'main/script/brand_load.js' %}"></script>
+<script src="{% static 'main/script/car_load.js' %}"></script>
+<script src="{% static 'main/script/button.js' %}"></script>
+<script src="{% static 'main/script/button.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}AUTO.RIA Clone{% endblock %}</title>
+    
+    <link rel="stylesheet" href="{% static 'main/css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'partials/css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'partials/css/footer.css' %}">
+    {% block styles %}{% endblock %}
+</head>
+<body>
+    {% include 'partials/header.html' %}
+
+    {% block content %}{% endblock %}
+
+    {% include 'partials/footer.html' %}
+</body>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="{% static 'tools/icon.js' %}"></script>
+</html>

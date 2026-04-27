@@ -1,0 +1,23 @@
+.fast {
+    padding: 40px 60px;
+}
+
+.fast h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.fast-buttons button {
+    margin: 5px;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.fast-buttons button:hover {
+    background: #e53935;
+    color: white;
+}

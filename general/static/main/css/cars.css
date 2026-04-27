@@ -1,0 +1,134 @@
+.cars {
+    padding: 40px 60px;
+}
+
+.cars h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.car-list {
+    display: flex;
+    gap: 20px;
+}
+
+.car {
+    background: white;
+    padding: 15px;
+    width: 300px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.car a {
+    text-decoration: none;
+    color: inherit;
+    display: block;  
+}
+
+.car:hover {
+    transform: translateY(-5px);
+}
+
+.car img {
+    width: 100%;
+    height: 225px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.car h3 {
+    margin: 10px 0;
+}
+
+
+
+.car .car-specs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.car .car-specs .spec {
+    display: flex; 
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    color: #555;
+
+    border-radius: 6px;
+    padding: 5px 8px;
+}
+
+.car .spec {
+    border-radius: 6px;
+    padding: 5px 8px;
+    text-align: center;
+}
+
+.car .car-specs .spec svg {
+    width: 16px;   
+    height: 16px;
+    flex-shrink: 0; 
+    stroke: #111111; 
+}
+
+
+.price {
+    color: #2e7d32;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.load-more-cars {
+    background: white;
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: 0.3s;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+
+.load-more-cars:hover {
+    transform: translateY(-5px);
+}
+
+.load-more-cars p {
+    margin: 0;
+    font-weight: 500;
+}
+
+.fav-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transition: 0.2s;
+}
+
+.fav-btn:hover {
+    transform: scale(1.1);
+}
+
+.fav-btn.active svg {
+    fill: red;
+    stroke: red;
+}

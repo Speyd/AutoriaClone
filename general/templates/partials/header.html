@@ -1,0 +1,15 @@
+<header class="header">
+    <div class="logo">AUTO.RIA</div>
+    <nav class="menu">
+        <a href="{% url 'cars:list' %}">Авто</a>
+        <a href="#">Нові авто</a>
+        <a href="#">Все для авто</a>
+        <a href="#">Новини</a>
+    </nav>
+    <div class="header-actions">
+        <button class="sell-btn">+ Продати авто</button>
+        <a href="{% if request.session.user_id %}{% url 'accounts:profile' %}{% else %}{% url 'accounts:login' %}{% endif %}" class="account-icon" style="cursor:pointer;">
+            <i data-lucide="user"></i>
+        </a>
+    </div>
+</header>
