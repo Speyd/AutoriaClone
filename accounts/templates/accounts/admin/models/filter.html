@@ -1,0 +1,27 @@
+<section class="model-header">
+    <div class="model-header-inner">
+           
+        <h2 class="model-title">Моделі</h2>
+
+        <a href="{% url 'accounts:admin_models_create' %}" class="add-model-btn">
+            + Додати модель
+        </a>
+
+        <div class="model-controls">
+            <div class="model-search">
+                <input type="text" id="model-search-input" placeholder="Пошук моделей...">
+            </div>
+
+            <div class="model-filter">
+                <select name="brand">
+                    <option value="">Всі бренди</option>
+                    {% for b in brands %}
+                        <option value="{{ b.id }}" {% if request.GET.brand == b.id|stringformat:"s" %}selected{% endif %}>
+                            {{ b.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    </div>
+</section>

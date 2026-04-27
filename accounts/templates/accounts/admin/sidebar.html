@@ -28,6 +28,17 @@
             <span>Авто</span>
         </a>
 
+          <a href="{% url 'accounts:admin_brands' %}"
+        class="menu-item {% if '/admin/brands/' in request.path %}active{% endif %}">
+            <i data-lucide="tag"></i>
+            <span>Бренди</span>
+        </a>
+
+        <a href="{% url 'accounts:admin_models' %}"
+        class="menu-item {% if '/admin/models/' in request.path %}active{% endif %}">
+            <i data-lucide="list"></i>
+            <span>Моделі</span>
+        </a>
     </nav>
 
     <div class="sidebar-footer">

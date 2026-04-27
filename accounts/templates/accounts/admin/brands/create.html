@@ -1,0 +1,55 @@
+{% extends "accounts/admin/index.html" %}
+{% load static %}
+
+{% block styles %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'tools/css/edit_form.css' %}">
+{% endblock %}
+
+{% block admin_content %}
+
+<h2 class="page-title">Додати бренд</h2>
+
+<div class="card form-card">
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+
+        <div class="form-group">
+            <label>Назва</label>
+            <input type="text"  id="name" name="name"  placeholder="Введіть назву " required>
+        </div>
+
+        <div class="form-group">
+            <label>Фото</label>
+            <div class="upload-box" id="drop-zone">
+
+                <span id="upload-text">
+                    Перетягніть або виберіть фото
+                </span>
+
+                <input type="file" name="image" id="image-input" hidden accept="image/*">
+
+                <div id="preview-container">
+                    <button type="button" id="remove-image">✕</button>
+                    <img id="preview-image">
+                </div>
+
+            </div>
+        </div>
+
+
+        <button type="submit" class="btn">Додати бренд</button>
+
+        <a href="{% url 'accounts:admin_brands' %}" class="btn cancel">
+            Скасувати
+        </a>
+
+    </form>
+
+</div>
+
+<script src="{% static 'tools/script/image_loader.js' %}"></script>
+<script src="{% static 'tools/script/images_loader.js' %}"></script>
+{% endblock %}

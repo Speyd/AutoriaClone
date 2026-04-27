@@ -1,0 +1,13 @@
+<section class="models"> 
+    <div class="model-grid" id="model-grid"></div>
+        <div class="model-card load-more-models" data-load-count="6" onclick="loadMoreModels()">
+            <p>Покази ще →</p>
+        </div>
+    </div>
+</section>
+
+<div id="empty-model-state" style="display:none; text-align:center; padding:40px; color:#888;">
+       Моделі не знайдено
+    </div>
+
+{% include 'tools/modal.html' %}

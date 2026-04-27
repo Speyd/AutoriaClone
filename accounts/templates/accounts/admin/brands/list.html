@@ -1,0 +1,14 @@
+<section class="brands">
+
+    <div class="brand-grid" id="brand-grid"></div>
+        <div class="brand-card load-more-brands" data-load-count="6" onclick="loadMoreBrands()">
+            <p>Покази ще →</p>
+        </div>
+    </div>
+</section>
+
+<div id="empty-brand-state" style="display:none; text-align:center; padding:40px; color:#888;">
+        Бренди не знайдені
+    </div>
+
+{% include 'tools/modal.html' %}

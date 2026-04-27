@@ -1,0 +1,18 @@
+{% extends "accounts/admin/index.html" %}
+{% load static %}
+
+{% block styles %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'model/css/filter.css' %}">
+<link rel="stylesheet" href="{% static 'model/css/list.css' %}">
+{% endblock %}
+
+
+{% block admin_content %}
+
+    {% include "accounts/admin/models/filter.html" %}
+    {% include "accounts/admin/models/list.html" %}
+
+    <script src="{% static 'tools/script/api_utils.js' %}"></script>
+    <script src="{% static 'model/script/model_load.js' %}"></script>
+{% endblock %}

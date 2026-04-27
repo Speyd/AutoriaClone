@@ -1,5 +1,5 @@
 from django.urls import path
-from accounts.views.admin import admin, user
+from accounts.views.admin import admin, brand, model, user
 from accounts.views.authentication import login, register
 from accounts.views.car import delete_car, favorite_car, load_car, manage_car, purchased_car
 from accounts.views.profile import profile, settings
@@ -43,4 +43,20 @@ urlpatterns = [
     path('admin/cars/<int:id>/edit/', manage_car.edit_admin_car_view, name='admin_cars_edit'),
     path('admin/cars/<int:id>/delete/', delete_car.delete_admin_car, name='admin_cars_delete'),
     path("admin/cars/load-more/", load_car.load_admin_more_cars, name="admin_load_more_cars"),
+
+    path('admin/brands/', brand.brands_view, name='admin_brands'),
+    path('admin/brands/create/', brand.create_brand_view, name='admin_brands_create'),
+    path('admin/brands/<int:id>/edit/', brand.edit_brand_view, name='admin_brands_edit'),
+    path('admin/brands/<int:id>/delete/', brand.delete_brand_view, name='admin_brands_delete'),
+    path("admin/brands/load-more/", brand.load_more_brands, name="admin_load_more_brands"),
+
+    path('admin/models/', model.models_view, name='admin_models'),
+    path('admin/models/create/', model.create_model_view, name='admin_models_create'),
+    path('admin/models/<int:id>/edit/', model.edit_model_view, name='admin_models_edit'),
+    path('admin/models/<int:id>/delete/', model.delete_model_view, name='admin_models_delete'),
+    path("admin/models/load-more/", model.load_more_models, name="admin_load_more_models"),
+    
+    path('api/brands/', brand.brand_search, name='api_brands'),
+    path('api/models/', model.model_search, name='api_models'),
+
 ]
