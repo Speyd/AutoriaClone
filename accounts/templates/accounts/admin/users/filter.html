@@ -1,0 +1,14 @@
+<div class="filters">
+
+    <input type="text" name="search" id="user-search-input" placeholder="Поиск (имя, email, телефон)"
+           value="{{ request.GET.search }}">
+
+    <select name="region">
+        <option value="">Всі регіони</option>
+        {% for r in regions %}
+            <option value="{{ r.id }}" {% if request.GET.region == r.id|stringformat:"s" %}selected{% endif %}>
+                {{ r.name }}
+            </option>
+        {% endfor %}
+    </select>
+</div>

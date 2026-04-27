@@ -1,0 +1,11 @@
+hr {
+    margin-bottom: 20px;
+}
+
+.error-message {
+    background: #ffe0e0;
+    color: #b00020;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}

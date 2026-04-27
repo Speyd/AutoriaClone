@@ -1,5 +1,6 @@
 from django.http import JsonResponse
 from django.shortcuts import redirect, render, get_object_or_404
+from accounts.views.admin.admin import is_admin
 from accounts.views.profile.profile import get_user
 from main.models.car.car import Car
 from main.models.car.favorite_car import FavoriteCar
@@ -92,7 +93,7 @@ def delete_favorite_car_view(request, id):
         return redirect('accounts:profile')
 
     favorite_car = get_object_or_404(FavoriteCar, id=id)
-    if favorite_car.user_id != user.id:
+    if favorite_car.user_id != user.id or not is_admin(request):
         redirect("accounts:profile_favorite_cars")
 
     favorite_car.delete()

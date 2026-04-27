@@ -1,0 +1,23 @@
+{% extends "accounts/admin/index.html" %}
+{% load static %}
+
+{% block styles %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'car/css/filter.css' %}">
+<link rel="stylesheet" href="{% static 'car/css/list.css' %}">
+<link rel="stylesheet" href="{% static 'car/css/card.css' %}">
+{% endblock %}
+
+
+{% block admin_content %}
+
+    {% include "accounts/admin/cars/filter.html" %}
+    {% include "accounts/admin/cars/list.html" %}
+
+    <script>
+        const USER_MODE = "{{ mode }}";
+    </script>
+    <script src="{% static 'tools/script/api_utils.js' %}"></script>
+    <script src="{% static 'car/script/car_load.js' %}"></script>
+
+{% endblock %}

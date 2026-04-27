@@ -1,5 +1,6 @@
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
+from accounts.views.admin.admin import is_admin
 from accounts.views.profile.profile import get_user
 from main.models.car.car import Car
 from main.models.car.car_options.fuel import Fuel
@@ -45,7 +46,7 @@ def load_profile_more_cars(request):
 
 def admin_cars_view(request):
     user = get_user(request)
-    if not user:
+    if not (user and is_admin(request)):
         return redirect('accounts:profile')
 
     user_id = request.GET.get('user_id')
@@ -59,6 +60,29 @@ def admin_cars_view(request):
         'regions': Region.objects.all(),
         'mode': 'admin',
     })
+
+def load_admin_more_cars(request):
+    user = get_user(request)
+    if not (user and is_admin(request)):
+        return JsonResponse({'cars': []}, status=403)
+
+    offset = int(request.GET.get('offset', 0))
+    load = int(request.GET.get('load', 6))
+
+    user_id = request.GET.get('user_id')
+    if not user_id:
+        qs = Car.objects.all();
+    else:
+        qs = Car.objects.filter(seller_id=user_id)
+
+
+    qs = get_cars_queryset(request, qs)
+    
+
+    cars = qs[offset:offset + load]
+    data = [car_to_dict(c) for c in cars]
+
+    return JsonResponse({'cars': data})
 
 
 

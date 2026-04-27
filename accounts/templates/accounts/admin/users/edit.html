@@ -1,0 +1,108 @@
+{% extends "accounts/admin/index.html" %}
+{% load static %}
+
+{% block styles %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'tools/css/edit_form.css' %}">
+<link rel="stylesheet" href="{% static 'tools/css/find.css' %}">
+{% endblock %}
+
+{% block admin_content %}
+<h2 class="page-title">Редагувати користувача</h2>
+
+<div class="card edit-car-card">
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% if error %}
+            <div class="error-message">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <div class="form-group">
+            <label for="name">Ім'я</label>
+            <input type="text" id="name" name="name" value="{{ user.name }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="surname">Фамілія</label>
+            <input type="text" id="surname" name="surname" value="{{ user.surname }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Електрона пошта</label>
+            <input type="text" id="email" name="email" value="{{ user.email }}" readonly>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Номер телефону</label>
+            <input type="text" id="phone" name="phone" value="{{ user.phone }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Місто</label>
+
+            <input 
+                type="text"
+                id="city-search"
+                placeholder="Пошук міста..."
+                autocomplete="off"
+                value="{{ user.city.name|default:'' }}"
+            >
+
+            <input type="hidden" name="city" id="city-id" value="{{ user.city_id|default:'' }}">
+
+            <div id="city-dropdown" class="dropdown hidden">
+                {% for c in cities %}
+                    <div 
+                        class="dropdown-item"
+                        data-id="{{ c.id }}"
+                        data-name="{{ c.name }}"
+                        data-region="{{ c.region.name }}"
+                    >
+                        {{ c.name }}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="region">Регіон</label>
+            <input type="text" id="region" name="region" value="{{ user.city.region.name }}" disabled>
+        </div>
+
+
+        <div class="form-group">
+            <label for="role">Роль</label>
+            <select id="role" name="role" required>
+                {% for r in roles %}
+                <option value="{{ r.id }}" {% if r.id == user.role.id %}selected{% endif %}>
+                    {{ r.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <div class="upload-box" id="drop-zone">
+                <span id="upload-text">Перетягніть або виберіть фото аватару</span>
+                <input type="file" name="image" id="image-input" hidden accept="image/*">
+
+                <div id="preview-container" style="display:none;">
+                    <button type="button" id="remove-image">✕</button>
+                    <img id="preview-image">
+                </div>
+            </div>
+        </div>
+
+
+        <button type="submit" class="btn">Зберегти</button>
+        <a href="{% url 'accounts:admin_users' %}" class="btn" style="background:#ccc;color:#111;">Скасувати</a>  
+    </form>
+</div>
+
+<script src="{% static 'tools/script/image_loader.js' %}"></script>
+<script src="{% static 'city/script/city_find.js' %}"></script>
+{% endblock %}

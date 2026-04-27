@@ -1,0 +1,39 @@
+<div class="sidebar">
+
+    <div class="sidebar-user">
+        <div class="avatar-wrapper">
+           <a href="{% url 'accounts:profile' %}">
+                <img src="{{ user.image }}">
+            </a>
+        </div>
+
+        <div class="user-info-bar">
+            <h3>{{ user.name }} {{ user.surname }}</h3>
+            <p>{{ user.email }}</p>
+            <p>Адміністратор</p>
+        </div>
+    </div>
+
+    <nav class="sidebar-menu">
+
+       <a href="{% url 'accounts:admin_users' %}"
+        class="menu-item {% if '/admin/users/' in request.path %}active{% endif %}">
+            <i data-lucide="users"></i>
+            <span>Користувач</span>
+        </a>
+
+        <a href="{% url 'accounts:admin_cars' %}"
+        class="menu-item {% if '/admin/cars/' in request.path %}active{% endif %}">
+            <i data-lucide="car"></i>
+            <span>Авто</span>
+        </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+        <a href="{% url 'accounts:profile' %}" class="logout">
+            ← Назад в профиль
+        </a>
+    </div>
+
+</div>

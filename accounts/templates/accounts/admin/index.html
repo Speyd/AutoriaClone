@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'profile/css/index.css' %}">
+<link rel="stylesheet" href="{% static 'profile/css/sidebar.css' %}">
+<link rel="stylesheet" href="{% static 'tools/css/modal.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="layout">
+
+    {% include "accounts/admin/sidebar.html" %}
+
+    <div class="content">
+        {% block admin_content %}{% endblock %}
+    </div>
+
+</div>
+
+<script src="{% static 'tools/script/sold_check.js' %}"></script>
+{% endblock %}

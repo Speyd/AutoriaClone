@@ -43,6 +43,13 @@
             <span>Налаштування</span>
         </a>
 
+        {% if user.role.name == 'admin' %}
+            <a href="{% url 'accounts:admin' %}"
+            class="menu-item {% if '/admin/' in request.path %}active{% endif %}">
+                <i data-lucide="shield"></i>
+                <span>Адмін панель</span>
+            </a>
+        {% endif %}
 
     </nav>
 
