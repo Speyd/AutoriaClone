@@ -1,0 +1,13 @@
+<section class="regions"> 
+    <div class="region-grid" id="region-grid"></div>
+        <div class="region-card load-more-regions" data-load-count="6" onclick="loadMoreRegions()">
+            <p>Покази ще →</p>
+        </div>
+    </div>
+</section>
+
+<div id="empty-region-state" style="display:none; text-align:center; padding:40px; color:#888;">
+       Регіони не знайдені
+    </div>
+
+{% include 'tools/modal.html' %}

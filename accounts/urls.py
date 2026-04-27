@@ -1,5 +1,5 @@
 from django.urls import path
-from accounts.views.admin import admin, brand, model, user
+from accounts.views.admin import admin, brand, city, model, region, user
 from accounts.views.authentication import login, register
 from accounts.views.car import delete_car, favorite_car, load_car, manage_car, purchased_car
 from accounts.views.profile import profile, settings
@@ -55,8 +55,22 @@ urlpatterns = [
     path('admin/models/<int:id>/edit/', model.edit_model_view, name='admin_models_edit'),
     path('admin/models/<int:id>/delete/', model.delete_model_view, name='admin_models_delete'),
     path("admin/models/load-more/", model.load_more_models, name="admin_load_more_models"),
+
+    path('admin/regions/', region.regions_view, name='admin_regions'),
+    path('admin/regions/create/', region.create_region_view, name='admin_regions_create'),
+    path('admin/regions/<int:id>/edit/', region.edit_region_view, name='admin_regions_edit'),
+    path('admin/regions/<int:id>/delete/', region.delete_region_view, name='admin_regions_delete'),
+    path("admin/regions/load-more/", region.load_more_regions, name="admin_load_more_regions"),
+
+    path('admin/cities/', city.cities_view, name='admin_cities'),
+    path('admin/cities/create/', city.create_city_view, name='admin_cities_create'),
+    path('admin/cities/<int:id>/edit/', city.edit_city_view, name='admin_cities_edit'),
+    path('admin/cities/<int:id>/delete/', city.delete_city_view, name='admin_cities_delete'),
+    path("admin/cities/load-more/", city.load_more_cities, name="admin_load_more_cities"),
     
     path('api/brands/', brand.brand_search, name='api_brands'),
     path('api/models/', model.model_search, name='api_models'),
+    path('api/cities/', city.city_search, name='api_cities'),
+
 
 ]

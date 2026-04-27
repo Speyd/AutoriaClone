@@ -1,0 +1,67 @@
+.cities {
+    padding: 50px 60px;
+}
+
+.cities h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+
+.city-region {
+    display: block;
+    font-size: 13px;
+    color: #888;
+    margin-top: 2px;
+}
+
+.city-count {
+    display: block;
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 4px;
+}
+
+.city-card {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+.city-card:hover {
+    transform: translateY(-5px);
+}
+
+.city-card .edit-btn,
+.city-card .delete-btn {
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s;
+    position: absolute;
+    top: 10px;
+}
+
+.city-card .edit-btn {
+    right: 40px;
+}
+
+.city-card .delete-btn {
+    right: 10px;
+}
+
+.city-card:hover .edit-btn,
+.city-card:hover .delete-btn {
+    opacity: 1;
+    visibility: visible;
+}
+
+.city-card p {
+    margin: 0;
+    font-weight: 500;
+}

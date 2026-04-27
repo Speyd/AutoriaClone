@@ -1,0 +1,59 @@
+.regions {
+    padding: 50px 60px;
+}
+
+.regions h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.region-count {
+    display: block;
+    font-size: 14px;
+    color: #aaa;
+    margin-top: 4px;
+}
+
+.region-card {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+.region-card:hover {
+    transform: translateY(-5px);
+}
+
+.region-card .edit-btn,
+.region-card .delete-btn {
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s;
+    position: absolute;
+    top: 10px;
+}
+
+.region-card .edit-btn {
+    right: 40px;
+}
+
+.region-card .delete-btn {
+    right: 10px;
+}
+
+.region-card:hover .edit-btn,
+.region-card:hover .delete-btn {
+    opacity: 1;
+    visibility: visible;
+}
+
+.region-card p {
+    margin: 0;
+    font-weight: 500;
+}

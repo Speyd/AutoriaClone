@@ -1,0 +1,13 @@
+<section class="cities"> 
+    <div class="city-grid" id="city-grid"></div>
+        <div class="city-card load-more-cities" data-load-count="6" onclick="loadMoreCities()">
+            <p>Покази ще →</p>
+        </div>
+    </div>
+</section>
+
+<div id="empty-city-state" style="display:none; text-align:center; padding:40px; color:#888;">
+       Міста не знайдено
+    </div>
+
+{% include 'tools/modal.html' %}

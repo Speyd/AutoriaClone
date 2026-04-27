@@ -25,7 +25,6 @@ function loadMoreModels(reset = false) {
         .then(res => res.json())
         .then(data => {
             const grid = document.getElementById("model-grid");
-
             const modelsToRender = data.models.slice(0, loadModelCount);
 
             if (reset) {
@@ -56,7 +55,7 @@ function loadMoreModels(reset = false) {
                 grid.appendChild(div);
             });
 
-            offsetModel += data.models.length;
+            offsetModel += modelsToRender.length;
 
             if (data.models.length <= loadModelCount) {
                 moreModelsButton.style.display = "none";

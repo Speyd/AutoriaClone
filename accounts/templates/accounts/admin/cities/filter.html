@@ -1,0 +1,28 @@
+<section class="city-header">
+    <div class="city-header-inner">
+           
+        <h2 class="city-title">Міста</h2>
+
+        <a href="{% url 'accounts:admin_cities_create' %}" class="add-city-btn">
+            + Додати місто
+        </a>
+
+        <div class="city-controls">
+            <div class="city-search">
+                <input type="text" id="city-search-input" placeholder="Пошук міста...">
+            </div>
+
+            <div class="city-filter">
+                <select name="region">
+                    <option value="">Всі регіони</option>
+                    {% for r in regions %}
+                        <option value="{{ r.id }}" {% if request.GET.region == r.id|stringformat:"s" %}selected{% endif %}>
+                            {{ r.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+    </div>
+</section>

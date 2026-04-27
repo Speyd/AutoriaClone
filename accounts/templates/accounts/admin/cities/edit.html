@@ -1,0 +1,44 @@
+{% extends "accounts/admin/index.html" %}
+{% load static %}
+
+{% block styles %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'tools/css/edit_form.css' %}">
+{% endblock %}
+
+{% block admin_content %}
+
+<h2 class="page-title">Редагувати місто</h2>
+
+<div class="card form-card">
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Назва</label>
+            <input name="name"  id="name" value="{{ city.name }} required">
+        </div>
+
+        <div class="form-group">
+            <label>Регіон</label>
+            <select name="region" {% if locked %}disabled{% endif %}>
+                {% for r in regions %}
+                    <option value="{{ r.id }}" {% if r.id == city.region.id %}selected{% endif %}>
+                        {{ r.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn">Зберегти</button>
+
+        <a href="{{ request.GET.next|default:'/account/admin/cities' }}" class="btn cancel">
+            Скасувати
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

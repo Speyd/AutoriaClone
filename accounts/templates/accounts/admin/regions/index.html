@@ -1,0 +1,18 @@
+{% extends "accounts/admin/index.html" %}
+{% load static %}
+
+{% block styles %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'region/css/filter.css' %}">
+<link rel="stylesheet" href="{% static 'region/css/list.css' %}">
+{% endblock %}
+
+
+{% block admin_content %}
+
+    {% include "accounts/admin/regions/filter.html" %}
+    {% include "accounts/admin/regions/list.html" %}
+
+    <script src="{% static 'tools/script/api_utils.js' %}"></script>
+    <script src="{% static 'region/script/region_load.js' %}"></script>
+{% endblock %}

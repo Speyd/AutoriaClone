@@ -39,6 +39,19 @@
             <i data-lucide="list"></i>
             <span>Моделі</span>
         </a>
+
+
+         <a href="{% url 'accounts:admin_regions' %}"
+        class="menu-item {% if '/admin/regions/' in request.path %}active{% endif %}">
+            <i data-lucide="map"></i>
+            <span>Регіони</span>
+        </a>
+
+        <a href="{% url 'accounts:admin_cities' %}"
+        class="menu-item {% if '/admin/cities/' in request.path %}active{% endif %}">
+            <i data-lucide="map-pin"></i>
+            <span>Міста</span>
+        </a>
     </nav>
 
     <div class="sidebar-footer">

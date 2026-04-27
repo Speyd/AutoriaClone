@@ -19,7 +19,6 @@ function loadMoreUsers() {
             const grid = document.getElementById("user-grid");
             const usersToRender = data.users.slice(0, loadUserCount);
 
-
             if (offsetUser === 0) {
                 grid.innerHTML = "";
             }
@@ -65,10 +64,9 @@ function loadMoreUsers() {
                 grid.appendChild(div);
             });
 
-            offsetUser += data.users.length;
+            offsetUser += usersToRender.length;
 
-            if (data.users.length <= loadUserCount ||
-                (data.users.length === 0 && offsetUser === 0)) {
+            if (data.users.length < loadUserCount) {
                 moreUsersButton.style.display = "none";
             }
             else{
